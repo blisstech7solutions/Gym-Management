@@ -22,6 +22,11 @@
   --glass:rgba(255,255,255,0.08);
 }
 
+/* ================= BASE ================= */
+html{
+  scroll-behavior:smooth;
+}
+
 body,html{
   height:100%;
   margin:0;
@@ -30,13 +35,38 @@ body,html{
   color:#fff;
   display:flex;
   flex-direction:column;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom:80px;
 }
 
 /* ================= GLOBAL STATES ================= */
-.highlight{background:rgba(255,46,99,0.15)!important;}
-.days-warning{background:#ff9800!important;color:#000;font-weight:700;}
-.days-critical{background:#dc3545!important;color:#fff;font-weight:700;}
+/* 🔴 EXPIRED */
+.days-expired{
+  background:#dc3545 !important;
+  color:#fff;
+  font-weight:700;
+}
 
+/* 🟠 0–2 DAYS (CRITICAL) */
+.days-critical{
+  background:#ff5722 !important;
+  color:#fff;
+  font-weight:700;
+}
+
+/* 🟡 3–5 DAYS (WARNING) */
+.days-warning{
+  background:#ffc107 !important;
+  color:#000;
+  font-weight:700;
+}
+
+/* 🟢 SAFE */
+.days-safe{
+  background:#28a745 !important;
+  color:#fff;
+  font-weight:600;
+}
 /* ================= HEADER ================= */
 .dashboard-header{
   background:
@@ -52,11 +82,30 @@ body,html{
   color:var(--primary);
 }
 
+/* MOBILE HEADER */
+@media (max-width:768px){
+  .dashboard-header{
+    padding:30px 15px;
+    margin:10px;
+    border-radius:18px;
+  }
+
+  .dashboard-header h2{
+    font-size:22px;
+  }
+}
+
 /* ================= CONTAINER ================= */
 .container-custom{
   max-width:1400px;
   margin:auto;
   padding:10px 20px 40px;
+}
+
+@media (max-width:768px){
+  .container-custom{
+    padding:10px 12px 30px;
+  }
 }
 
 /* ================= ACTION BAR ================= */
@@ -69,7 +118,27 @@ body,html{
   margin-bottom:30px;
 }
 
+@media (max-width:768px){
+  .action-bar{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .action-bar h4{
+    font-size:18px;
+  }
+
+  .action-bar .btn{
+    width:100%;
+  }
+}
+
 /* ================= TABLE ================= */
+#memberTable-container{
+  overflow-x:auto;
+}
+
 .table{
   background:var(--glass);
   backdrop-filter:blur(14px);
@@ -88,47 +157,79 @@ body,html{
   vertical-align:middle;
 }
 
+/* ================= BUTTONS ================= */
+.btn,
+.mobile-actions button{
+  min-height:44px;
+  min-width:44px;
+}
+
+/* ICON BUTTON STYLE */
+.btn.btn-sm,
+.whatsapp-button{
+  width:38px;
+  height:38px;
+  padding:0;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.btn.btn-sm i{
+  font-size:14px;
+}
+
 /* ================= WHATSAPP ================= */
 .whatsapp-button{
   background:#25D366;
   border:none;
-  border-radius:30px;
-  padding:6px 12px;
-  display:inline-flex;
-  align-items:center;
 }
-.whatsapp-icon{width:20px;height:20px;}
 
-/* ================= MEMBER CARD (MOBILE) ================= */
+.whatsapp-icon{
+  width:18px;
+  height:18px;
+}
+
+/* ================= MEMBER CARD ================= */
 .member-card{
   background:
-    linear-gradient(to bottom,rgba(0,0,0,.5),rgba(0,0,0,.8)),
+    linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,.85)),
     url("https://images.unsplash.com/photo-1571019613578-2b1931c9b34b") center/cover;
-  border-radius:22px;
-  padding:20px;
-  box-shadow:0 20px 40px rgba(0,0,0,.6);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.5);
+  transition:transform .2s ease;
+}
+
+.member-card:active{
+  transform:scale(0.98);
 }
 
 .member-card h5{
   color:var(--secondary);
   font-weight:700;
+  font-size:18px;
 }
+
 .member-card p{
   font-size:13px;
   color:#ddd;
+  margin-bottom:6px;
 }
 
-/* ===== MOBILE ICON ACTIONS (ADDED) ===== */
+/* ================= MOBILE ACTIONS ================= */
 .mobile-actions{
   display:flex;
-  gap:12px;
-  margin-top:14px;
+  justify-content:space-between;
+  margin-top:15px;
+  gap:10px;
 }
 
 .mobile-actions button{
-  width:40px;
-  height:40px;
-  border-radius:50%;
+  flex:1;
+  height:45px;
+  border-radius:12px;
   border:none;
   display:flex;
   align-items:center;
@@ -151,38 +252,78 @@ body,html{
   color:#aaa;
 }
 
-/* ================= RESPONSIVE ================= */
+/* ================= RESPONSIVE VIEW SWITCH ================= */
 @media (min-width:768px){
   #memberTable-container{display:block;}
   #memberCards{display:none;}
 }
+
 @media (max-width:767px){
   #memberTable-container{display:none;}
   #memberCards{display:block;}
 }
-/* ===== UNIFORM ACTION ICON BUTTONS ===== */
-.btn.btn-sm,
-.whatsapp-button{
-  width:38px;
-  height:38px;
-  padding:0;
-  border-radius:50%;
-  display:inline-flex;
+
+@media (max-width:768px){
+
+  .action-bar .d-flex{
+    width:100%;
+    display:flex;
+    gap:8px;
+  }
+
+  .action-bar .btn{
+    flex:1;
+    height:42px;
+    font-size:13px;
+    padding:0 8px;
+    border-radius:10px;
+  }
+
+  /* Make icons + text fit nicely */
+  .action-bar .btn i{
+    margin-right:4px;
+    font-size:12px;
+  }
+
+  /* Optional: shorten text */
+  #addMemberBtn::after{
+    content:"";
+  }
+}/* Default (Desktop) */
+.action-bar .btn{
+  display:flex;
   align-items:center;
   justify-content:center;
+  gap:6px;
 }
 
-/* Font Awesome icons */
-.btn.btn-sm i{
-  font-size:14px;
-}
+/* MOBILE VIEW */
+@media (max-width:768px){
 
-/* WhatsApp image icon */
-.whatsapp-icon{
-  width:18px;
-  height:18px;
-}
+  .action-bar .d-flex{
+    width:100%;
+    display:flex;
+    gap:8px;
+  }
 
+  .action-bar .btn{
+    flex:1;
+    height:42px;
+    border-radius:10px;
+    padding:0;
+  }
+
+  /* 🔥 Hide text on mobile */
+  .btn-text{
+    display:none;
+  }
+
+  /* Center icon perfectly */
+  .action-bar .btn i{
+    margin:0;
+    font-size:16px;
+  }
+}
 </style>
 </head>
 
@@ -206,18 +347,19 @@ body,html{
       <i class="fas fa-users"></i> Members
     </button> -->
 
-    <button class="btn btn-outline-primary"
-      onclick="location.href='dashboard-analytics.html'">
-      <i class="fas fa-chart-line"></i> Analytics
-    </button>
+<button class="btn btn-outline-primary">
+  <i class="fas fa-chart-line"></i>
+  <span class="btn-text">Analytics</span>
+</button>
 
-  
+<button class="btn btn-warning" id="addMemberBtn">
+  <i class="fas fa-plus"></i>
+  <span class="btn-text">Add Member</span>
+</button>
 
-    <button class="btn btn-warning" id="addMemberBtn">
-      Add Member
-    </button>
- <button class="btn btn-outline-danger" id="logoutBtn">
-  <i class="fas fa-sign-out-alt"></i> 
+<button class="btn btn-outline-danger" id="logoutBtn">
+  <i class="fas fa-sign-out-alt"></i>
+  <span class="btn-text">Logout</span>
 </button>
 
   </div>
@@ -297,50 +439,67 @@ const renderMembers = (members) => {
   tbody.innerHTML = "";
   cards.innerHTML = "";
 
-  members.forEach(m=>{
-    const { renewalDaysRemaining, displayText } =
-      calculateDaysRemaining(m.renewalDate);
+ members.forEach(m=>{
 
-    tbody.innerHTML += `
-      <tr>
-        <td>${m.name}</td>
-        <td>${m.email}</td>
-        <td>${m.mobile}</td>
-        <td>${m.joiningDate}</td>
-        <td>${m.duration}</td>
-        <td>${m.renewalDate}</td>
-        <td>${m.daysTotal} days</td>
-        <td>₹${m.paymentAmount}</td>
-        <td>${m.paymentStatus}</td>
-        <td>${displayText}</td>
-        <td>
+  const { renewalDaysRemaining, displayText } =
+    calculateDaysRemaining(m.renewalDate);
+
+  // ✅ DEFINE HERE (VERY IMPORTANT)
+  let statusClass = "";
+
+  if (renewalDaysRemaining < 0) {
+    statusClass = "days-expired";
+  } else if (renewalDaysRemaining <= 2) {
+    statusClass = "days-critical";
+  } else if (renewalDaysRemaining <= 5) {
+    statusClass = "days-warning";
+  } else {
+    statusClass = "days-safe";
+  }
+
+  tbody.innerHTML += `
+    <tr>
+      <td>${m.name}</td>
+      <td>${m.email}</td>
+      <td>${m.mobile}</td>
+      <td>${m.joiningDate}</td>
+      <td>${m.duration}</td>
+      <td>${m.renewalDate}</td>
+      <td>${m.daysTotal} days</td>
+      <td>₹${m.paymentAmount}</td>
+      <td>${m.paymentStatus}</td>
+
+      <!-- ✅ APPLY CLASS HERE -->
+      <td class="${statusClass}">${displayText}</td>
+
+      <td>
         <button class="btn btn-sm btn-warning"
-  onclick="location.href='edit-member.html?id=${m.id}'">
-  <i class="fas fa-pen"></i>
-</button>
+          onclick="location.href='edit-member.html?id=${m.id}'">
+          <i class="fas fa-pen"></i>
+        </button>
 
-<button class="btn btn-sm btn-danger"
-  onclick="deleteMember('${m.id}')">
-  <i class="fas fa-trash"></i>
-</button>
+        <button class="btn btn-sm btn-danger"
+          onclick="deleteMember('${m.id}')">
+          <i class="fas fa-trash"></i>
+        </button>
 
-<button class="whatsapp-button"
-  onclick="sendWhatsApp('${m.mobile}','${m.name}','${renewalDaysRemaining}')">
-  <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png"
-       class="whatsapp-icon">
-</button>
+        <button class="whatsapp-button"
+          onclick="sendWhatsApp('${m.mobile}','${m.name}','${renewalDaysRemaining}')">
+          <img src="https://cdn-icons-png.flaticon.com/512/124/124034.png"
+               class="whatsapp-icon">
+        </button>
+      </td>
+    </tr>`;
 
-        </td>
-      </tr>`;
+  cards.innerHTML += `
+  <div class="col mb-4">
+    <div class="member-card">
+      <h5>${m.name}</h5>
+      <p>Email: ${m.email}</p>
+      <p>Mobile: ${m.mobile}</p>
 
-    cards.innerHTML += `
-      <div class="col mb-4">
-        <div class="member-card">
-          <h5>${m.name}</h5>
-          <p>Email: ${m.email}</p>
-          <p>Mobile: ${m.mobile}</p>
-          <p>Renewal: ${displayText}</p>
-
+      <!-- ✅ APPLY HERE -->
+      <p class="${statusClass} p-1 rounded">${displayText}</p>
           <div class="mobile-actions">
             <button class="mobile-edit"
               onclick="location.href='edit-member.html?id=${m.id}'">
